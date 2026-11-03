@@ -1,0 +1,131 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="algo_2" name="Алгоритм 2. buildRoute — построение маршрута обхода ячеек">
+    <mxGraphModel dx="1684" dy="1039" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="790" pageHeight="1240" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="n1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Начало" vertex="1">
+          <mxGeometry height="40" width="180" x="210" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=15;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Ввод: items (позиции заказа),&lt;br&gt;cells (ячейки склада)" vertex="1">
+          <mxGeometry height="56" width="290" x="155" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="cellByProduct – пустой словарь" vertex="1">
+          <mxGeometry height="46" width="260" x="170" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Цикл A: для каждой ячейки&lt;br&gt;cell из cells" vertex="1">
+          <mxGeometry height="50" width="280" x="160" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="cellByProduct содержит&lt;br&gt;cell.product_id?" vertex="1">
+          <mxGeometry height="100" width="250" x="175" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="n6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="cellByProduct[cell.product_id]&lt;br&gt;– cell" vertex="1">
+          <mxGeometry height="60" width="240" x="480" y="352" as="geometry" />
+        </mxCell>
+        <mxCell id="n7" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;flipV=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Цикл A" vertex="1">
+          <mxGeometry height="46" width="280" x="160" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="n8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="route – пустой список" vertex="1">
+          <mxGeometry height="46" width="260" x="170" y="556" as="geometry" />
+        </mxCell>
+        <mxCell id="n9" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Цикл B: для каждой позиции&lt;br&gt;item из items" vertex="1">
+          <mxGeometry height="50" width="280" x="160" y="632" as="geometry" />
+        </mxCell>
+        <mxCell id="n10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="cell – cellByProduct[item.product_id]" vertex="1">
+          <mxGeometry height="50" width="280" x="160" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="n11" parent="1" style="rhombus;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="cell найдена?" vertex="1">
+          <mxGeometry height="86" width="220" x="190" y="792" as="geometry" />
+        </mxCell>
+        <mxCell id="n12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Добавить в route шаг: позиция&lt;br&gt;item, код, зона, ряд, ярус&lt;br&gt;и маркер ячейки cell" vertex="1">
+          <mxGeometry height="60" width="240" x="480" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="n13" parent="1" style="shape=loopLimit;whiteSpace=wrap;html=1;size=15;flipV=1;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Цикл B" vertex="1">
+          <mxGeometry height="46" width="280" x="160" y="930" as="geometry" />
+        </mxCell>
+        <mxCell id="n14" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;size=0.06;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Отсортировать route по зоне,&lt;br&gt;ряду и ярусу (List.sort, TimSort)" vertex="1">
+          <mxGeometry height="60" width="300" x="150" y="1006" as="geometry" />
+        </mxCell>
+        <mxCell id="n15" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;size=15;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Вывод: route" vertex="1">
+          <mxGeometry height="50" width="240" x="180" y="1096" as="geometry" />
+        </mxCell>
+        <mxCell id="n16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=50;fontFamily=Arial;fontSize=12;strokeColor=#000000;fillColor=#ffffff;" value="Конец" vertex="1">
+          <mxGeometry height="40" width="180" x="210" y="1176" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="n1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="n2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="n3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="n4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;exitX=1.000;exitY=0.500;exitDx=0;exitDy=0;entryX=0.000;entryY=0.500;entryDx=0;entryDy=0;" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="n5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="n6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="456" />
+              <mxPoint x="300" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="n7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="n8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="n9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="n10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;exitX=1.000;exitY=0.500;exitDx=0;exitDy=0;entryX=0.000;entryY=0.500;entryDx=0;entryDy=0;" target="n12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="n11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="n12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="905" />
+              <mxPoint x="300" y="905" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="n13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="n14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="n15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=none;strokeColor=#000000;exitX=0.500;exitY=1.000;exitDx=0;exitDy=0;entryX=0.500;entryY=0.000;entryDx=0;entryDy=0;" target="n16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;" value="нет" vertex="1">
+          <mxGeometry height="16" width="30" x="434" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;" value="да" vertex="1">
+          <mxGeometry height="16" width="30" x="307" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;" value="да" vertex="1">
+          <mxGeometry height="16" width="30" x="422" y="809" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=12;" value="нет" vertex="1">
+          <mxGeometry height="16" width="30" x="307" y="876" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
