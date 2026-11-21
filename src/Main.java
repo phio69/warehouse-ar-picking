@@ -103,6 +103,24 @@ public class Main {
             int required = toInt(item.get("quantity"));
             int available = toInt(cell.get("quantity"));
             int taken = Math.min(required, available);
+            cell.put("quantity", String.valueOf(available - taken));
+
+            // Добор: товар может лежать в нескольких ячейках, а checkStock суммирует остаток по всем
+            for (Map<String, String> extra : cells) {
+                if (taken == required) {
+                    break;
+                }
+                if (extra != cell && extra.get("product_id").equals(item.get("product_id"))) {
+                    int more = Math.min(required - taken, toInt(extra.get("quantity")));
+                    if (more > 0) {
+                        extra.put("quantity", String.valueOf(toInt(extra.get("quantity")) - more));
+                        taken += more;
+                        System.out.println("  [Добор из другой ячейки] " + extra.get("code") + ": взято " + more
+                                + " " + productById.get(item.get("product_id")).get("unit")
+                                + ", в ячейке осталось " + extra.get("quantity"));
+                    }
+                }
+            }
 
             // Товара в ячейке достаточно?
             if (taken < required) {
@@ -257,7 +275,6 @@ public class Main {
     static void confirmPick(Map<String, String> item, Map<String, String> cell, int taken,
                             Map<String, Map<String, String>> productById) {
         item.put("picked_quantity", String.valueOf(taken));
-        cell.put("quantity", String.valueOf(toInt(cell.get("quantity")) - taken));
         Map<String, String> product = productById.get(item.get("product_id"));
         System.out.println("  [Отметить позицию как выполненную] " + product.get("name") + ": отобрано "
                 + taken + " из " + item.get("quantity") + " " + product.get("unit")
