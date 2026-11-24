@@ -33,7 +33,11 @@ public class Main {
                 continue;
             }
             Employee picker = task.getPicker();
-            if (picker != null && !picker.canPick()) {
+            if (picker == null) {
+                System.out.println("\nДля задания №" + task.getId() + " не найден комплектовщик — пропуск");
+                continue;
+            }
+            if (!picker.canPick()) {
                 System.out.println("\nЗадание №" + task.getId() + " назначено сотруднику " + picker.getFullName()
                         + " (" + picker.getRole() + "), он не может комплектовать — пропуск");
                 continue;

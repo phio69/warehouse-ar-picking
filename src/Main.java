@@ -74,7 +74,11 @@ public class Main {
                              Map<String, Map<String, String>> employeeById,
                              boolean simulateMistake) {
         Map<String, String> picker = employeeById.get(task.get("picker_id"));
-        String pickerName = picker != null ? picker.get("full_name") : "не назначен";
+        if (picker == null) {
+            System.out.println("\nДля задания №" + task.get("id") + " не найден комплектовщик — пропуск");
+            return;
+        }
+        String pickerName = picker.get("full_name");
         System.out.println("\n=== Заказ " + order.get("number") + ", задание №" + task.get("id")
                 + ", комплектовщик: " + pickerName + " ===");
 
