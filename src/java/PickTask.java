@@ -54,25 +54,31 @@ public class PickTask {
 
             // Взять товар из ячейки: сколько есть, но не больше, чем нужно
             OrderItem item = step.getItem();
-            int taken = step.getCell().take(item.getQuantity());
+            int required = item.getQuantity();
+            Cell cell = step.getCell();
+            int taken = cell.take(required);
 
-            // Добор: товар может лежать в нескольких ячейках, а checkStock суммирует остаток по всем
-            for (Cell extra : warehouse.cellsOf(item.getProduct())) {
-                if (taken == item.getQuantity()) {
-                    break;
-                }
-                if (extra != step.getCell()) {
-                    int more = extra.take(item.getQuantity() - taken);
-                    if (more > 0) {
-                        taken += more;
-                        System.out.println("  [Добор из другой ячейки] " + extra.getCode() + ": взято " + more
-                                + " " + item.getProduct().getUnit() + ", в ячейке осталось " + extra.getQuantity());
+            // Ищем дополнительные ячейки только при нехватке товара в основной
+            if (taken < required) {
+                for (Cell extra : warehouse.cellsOf(item.getProduct())) {
+                    if (extra == cell) {
+                        continue;
+                    }
+                    int more = extra.take(required - taken);
+                    if (more <= 0) {
+                        continue;
+                    }
+                    taken += more;
+                    System.out.println("  [Добор из другой ячейки] " + extra.getCode() + ": взято " + more
+                            + " " + item.getProduct().getUnit() + ", в ячейке осталось " + extra.getQuantity());
+                    if (taken == required) {
+                        break;
                     }
                 }
             }
 
             // Если товара не хватило и после добора — зафиксировать недостачу
-            if (taken < item.getQuantity()) {
+            if (taken < required) {
                 registerShortage(step.getCell().getCode(), item, taken);
             }
             confirmPick(step, taken);
