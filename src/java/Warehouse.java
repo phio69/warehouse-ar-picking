@@ -18,6 +18,17 @@ public class Warehouse {
     private final List<Order> orders = new ArrayList<>();
     private final List<PickTask> tasks = new ArrayList<>();
 
+    public Warehouse() {}
+
+    Warehouse(Map<String, Product> products, List<Cell> cells, Map<String, Employee> employees,
+              List<Order> orders, List<PickTask> tasks) {
+        this.products.putAll(products);
+        this.cells.addAll(cells);
+        this.employees.putAll(employees);
+        this.orders.addAll(orders);
+        this.tasks.addAll(tasks);
+    }
+
     /** Загружает склад из CSV-файлов папки dir. */
     public static Warehouse load(String dir) throws IOException {
         CsvReader csv = new CsvReader(dir);
@@ -61,7 +72,7 @@ public class Warehouse {
     public List<StockConflict> checkStock(List<OrderItem> items) {
         List<StockConflict> conflicts = new ArrayList<>();
         for (OrderItem item : items) {
-            int available = 0;
+            long available = 0;
             boolean placed = false;
             for (Cell cell : cells) {
                 if (cell.holds(item.getProduct())) {
@@ -71,7 +82,7 @@ public class Warehouse {
             }
             if (!placed) {
                 conflicts.add(new StockConflict(item, available, StockConflict.NOT_PLACED));
-            } else if (available < item.getQuantity()) {
+            } else if (available < item.getRemainingQuantity()) {
                 conflicts.add(new StockConflict(item, available, StockConflict.NOT_ENOUGH));
             }
         }

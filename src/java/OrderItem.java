@@ -38,4 +38,8 @@ public class OrderItem {
     public int getPickedQuantity() {
         return pickedQuantity;
     }
+
+    public int getRemainingQuantity() {
+        return quantity - pickedQuantity;
+    }
 }

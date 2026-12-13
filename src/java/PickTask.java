@@ -11,21 +11,30 @@ import java.util.List;
 public class PickTask {
 
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final String STATUS_COMPLETE = "собрано";
+    private static final String STATUS_WITH_SHORTAGE = "собрано с недостачей";
 
     private final String id;
     private final Order order;
     private final Employee picker;
     private String status;
-    private String startedAt = "";
-    private String finishedAt = "";
+    private LocalDateTime startedAt;
+    private LocalDateTime finishedAt;
     private List<RouteStep> route = new ArrayList<>();
     private final List<Shortage> shortages = new ArrayList<>();
 
     public PickTask(String id, Order order, Employee picker, String status) {
+        this(id, order, picker, status, null, null);
+    }
+
+    PickTask(String id, Order order, Employee picker, String status,
+             LocalDateTime startedAt, LocalDateTime finishedAt) {
         this.id = id;
         this.order = order;
         this.picker = picker;
         this.status = status;
+        this.startedAt = startedAt;
+        this.finishedAt = finishedAt;
     }
 
     /** Весь сценарий одного заказа: задачи BPMN-диаграммы по порядку (processOrder из КТ2). */
@@ -54,7 +63,7 @@ public class PickTask {
 
             // Взять товар из ячейки: сколько есть, но не больше, чем нужно
             OrderItem item = step.getItem();
-            int required = item.getQuantity();
+            int required = item.getRemainingQuantity();
             Cell cell = step.getCell();
             int taken = cell.take(required);
 
@@ -86,7 +95,7 @@ public class PickTask {
 
         // Позиции, для которых на складе не нашлось ячейки, тоже фиксируются как недостача
         for (OrderItem item : order.getItems()) {
-            if (!isInRoute(item)) {
+            if (!item.isComplete() && !isInRoute(item)) {
                 registerShortage("нет ячейки", item, 0);
             }
         }
@@ -100,7 +109,8 @@ public class PickTask {
     public void form(Warehouse warehouse) {
         System.out.println("[Сформировать задание на комплектацию]");
 
-        List<StockConflict> conflicts = warehouse.checkStock(order.getItems());
+        List<OrderItem> pending = order.getItems().stream().filter(item -> !item.isComplete()).toList();
+        List<StockConflict> conflicts = warehouse.checkStock(pending);
         if (conflicts.isEmpty()) {
             System.out.println("  Проверка остатков: конфликтов нет");
         } else {
@@ -112,7 +122,7 @@ public class PickTask {
             }
         }
 
-        route = warehouse.buildRoute(order.getItems());
+        route = warehouse.buildRoute(pending);
         List<String> codes = new ArrayList<>();
         for (RouteStep step : route) {
             codes.add(step.getCell().getCode());
@@ -120,12 +130,14 @@ public class PickTask {
         System.out.println("  Маршрут обхода, ячеек " + route.size() + ": " + String.join(" -> ", codes));
 
         status = "в работе";
-        startedAt = now();
+        if (startedAt == null) {
+            startedAt = LocalDateTime.now();
+        }
     }
 
     /** Операция «Зафиксировать недостачу». */
     public void registerShortage(String cellCode, OrderItem item, int taken) {
-        int missing = item.getQuantity() - taken;
+        int missing = item.getRemainingQuantity() - taken;
         Product product = item.getProduct();
         shortages.add(new Shortage(cellCode, product, missing));
         System.out.println("  [Зафиксировать недостачу] " + cellCode + ": " + product.getName()
@@ -136,17 +148,18 @@ public class PickTask {
     public void confirmPick(RouteStep step, int taken) {
         OrderItem item = step.getItem();
         Cell cell = step.getCell();
-        item.confirmPick(taken);
+        item.confirmPick(item.getPickedQuantity() + taken);
         Product product = item.getProduct();
         System.out.println("  [Отметить позицию как выполненную] " + product.getName() + ": отобрано "
-                + taken + " из " + item.getQuantity() + " " + product.getUnit()
+                + item.getPickedQuantity() + " из " + item.getQuantity() + " " + product.getUnit()
                 + ", в ячейке " + cell.getCode() + " осталось " + cell.getQuantity());
     }
 
     /** Закрыть задание: статус зависит от того, были ли недостачи. */
     public void finish() {
-        finishedAt = now();
-        status = shortages.isEmpty() ? "собрано" : "собрано с недостачей";
+        LocalDateTime now = LocalDateTime.now();
+        finishedAt = startedAt != null && now.isBefore(startedAt) ? startedAt : now;
+        status = shortages.isEmpty() ? STATUS_COMPLETE : STATUS_WITH_SHORTAGE;
         order.markAssembled();
     }
 
@@ -164,7 +177,7 @@ public class PickTask {
             System.out.println("  Недостача: " + s.getCellCode() + ", " + s.getProduct().getName()
                     + " — " + s.getMissing() + " " + s.getProduct().getUnit());
         }
-        System.out.println("  Начато: " + startedAt + ", закончено: " + finishedAt);
+        System.out.println("  Начато: " + formatTime(startedAt) + ", закончено: " + formatTime(finishedAt));
     }
 
     private boolean isInRoute(OrderItem item) {
@@ -176,8 +189,8 @@ public class PickTask {
         return false;
     }
 
-    private static String now() {
-        return LocalDateTime.now().format(TIME_FORMAT);
+    private static String formatTime(LocalDateTime timestamp) {
+        return timestamp == null ? "" : timestamp.format(TIME_FORMAT);
     }
 
     public String getId() {
@@ -194,6 +207,18 @@ public class PickTask {
 
     public String getStatus() {
         return status;
+    }
+
+    public boolean isFinished() {
+        return STATUS_COMPLETE.equals(status) || STATUS_WITH_SHORTAGE.equals(status);
+    }
+
+    LocalDateTime getStartedAt() {
+        return startedAt;
+    }
+
+    LocalDateTime getFinishedAt() {
+        return finishedAt;
     }
 
     public List<RouteStep> getRoute() {

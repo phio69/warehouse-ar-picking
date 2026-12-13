@@ -5,11 +5,13 @@ public class StockConflict {
     public static final String NOT_ENOUGH = "недостаточно товара";
 
     private final OrderItem item;
-    private final int available;
+    private final int required;
+    private final long available;
     private final String reason;
 
-    public StockConflict(OrderItem item, int available, String reason) {
+    public StockConflict(OrderItem item, long available, String reason) {
         this.item = item;
+        this.required = item.getRemainingQuantity();
         this.available = available;
         this.reason = reason;
     }
@@ -19,10 +21,10 @@ public class StockConflict {
     }
 
     public int getRequired() {
-        return item.getQuantity();
+        return required;
     }
 
-    public int getAvailable() {
+    public long getAvailable() {
         return available;
     }
 
